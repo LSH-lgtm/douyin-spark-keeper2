@@ -1,0 +1,154 @@
+{
+  "name": "抖音全自动续火花（滚动扫描版）",
+  "description": "自动滚动消息列表，识别所有带火花标识好友，逐个发送消息续火，无需手动设置好友",
+  "author": "doubao",
+  "version": "3.0",
+  "trigger": {
+    "type": "cron",
+    "cron": "0 0 22 * * *"
+  },
+  "steps": [
+    {
+      "type": "run",
+      "cmd": "start https://www.douyin.com/message"
+    },
+    {
+      "type": "wait",
+      "time": 10000
+    },
+
+    {
+      "type": "comment",
+      "text": "第一轮扫描顶部火花"
+    },
+    {
+      "type": "ocr_find_all",
+      "keyword": "火",
+      "var": "sparks"
+    },
+
+    {
+      "type": "foreach",
+      "var": "pos",
+      "list": "${sparks}",
+      "steps": [
+        {
+          "type": "click",
+          "x": "${pos.x}",
+          "y": "${pos.y}"
+        },
+        {
+          "type": "wait",
+          "time": 2000
+        },
+        {
+          "type": "random_text",
+          "var": "txt",
+          "list": [
+            "晚安",
+            "在",
+            "👍",
+            "😊",
+            "ok",
+            "收到",
+            "火花续上",
+            "早点休息"
+          ]
+        },
+        {
+          "type": "input",
+          "text": "${txt}"
+        },
+        {
+          "type":wait",
+          "time":1000
+        },
+        {
+          "type": "ocr_click",
+          "keyword": "发送"
+        },
+        {
+          "type": "wait",
+          "time": 3000
+        }
+      ]
+    },
+
+    {
+      "type": "comment",
+      "text": "向下滚动一页"
+    },
+    {
+      "type": "scroll",
+      "direction": "down",
+      "amount": 800
+    },
+    {
+      "type": "wait",
+      "time": 2000
+    },
+
+    {
+      "type": "comment",
+      "text": "第二轮扫描下方火花"
+    },
+    {
+      "type": "ocr_find_all",
+      "keyword": "火",
+      "var": "sparks2"
+    },
+
+    {
+      "type": "foreach",
+      "var": "pos2",
+      "list": "${sparks2}",
+      "steps": [
+        {
+          "type": "click",
+          "x": "${pos2.x}",
+          "y": "${pos2.y}"
+        },
+        {
+          "type": "wait",
+          "time": 2000
+        },
+        {
+          "type": "random_text",
+          "var": "txt2",
+          "list": [
+            "晚安",
+            "在",
+            "👍",
+            "😊",
+            "ok",
+            "收到",
+            "火花续上",
+            "早点休息"
+          ]
+        },
+        {
+          "type": "input",
+          "text": "${txt2}"
+        },
+        {
+          "type":wait",
+          "time":1000
+        },
+        {
+          "type": "ocr_click",
+          "keyword": "发送"
+        },
+        {
+          "type": "wait",
+          "time": 3000
+        }
+      ]
+    },
+
+    {
+      "type": "notify",
+      "title": "抖音续火花完成",
+      "content": "已滚动扫描并自动续完所有火花好友"
+    }
+  ]
+}
